@@ -1,3 +1,6 @@
 namespace: kerberos-agent
 resources:
-  - kerberos-agent-deployment.yaml
+  - camera1-deployment.yaml
+  - camera2-deployment.yaml
+  - camera3-deployment.yaml
+  - camera4-deployment.yaml

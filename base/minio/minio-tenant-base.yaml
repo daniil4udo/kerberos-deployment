@@ -182,7 +182,7 @@ spec:
           resources:
             requests:
               storage: 1Ti
-          storageClassName: "ssd-hostpath"
+          storageClassName: "local-path"
         status: { }
       ## Configure Pod's security context
       ## We recommend to skip the recursive permission change by using

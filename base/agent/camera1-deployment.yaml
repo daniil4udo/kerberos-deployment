@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: camera1-agent
+  labels:
+    name: camera1-agent
+spec:
+  selector:
+    matchLabels:
+      app: camera1-agent
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: camera1-agent
+    spec:
+      containers:
+        - name: camera1-agent
+          image: kerberos/agent:latest
+          ports:
+            - containerPort: 80
+              protocol: TCP
+          resources:
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          env:
+            - name: AGENT_KEY
+              value: camera1
+            - name: AGENT_NAME
+              value: camera1
+            - name: AGENT_CAPTURE_IPCAMERA_RTSP
+              value: rtsp://192.168.1.59:8554/camera1
+            - name: AGENT_CAPTURE_IPCAMERA_SUB_RTSP
+              value: rtsp://192.168.1.59:8554/camera1
+            - name: AGENT_CLOUD
+              value: kstorage
+            - name: AGENT_KERBEROSVAULT_URI
+              #value: http://vault-lb.kerberos-vault/api
+              value: http://vault-nodeport.kerberos-vault:80/api
+            - name: AGENT_KERBEROSVAULT_ACCESS_KEY
+              value: XJoi2@bgSOvOYBy#
+            - name: AGENT_KERBEROSVAULT_SECRET_KEY
+              value: OGGqat4lXRpL@9XBYc8FUaId@5
+            - name: AGENT_KERBEROSVAULT_PROVIDER
+              value: minio
+            - name: AGENT_KERBEROSVAULT_DIRECTORY
+              value: cameras
+            - name: AGENT_CAPTURE_CONTINUOUS
+              value: "true"
+            - name: AGENT_HUB_URI
+              value: http://hub-api-svc.kerberos-hub:8081 # or your own hub installation
+            - name: AGENT_HUB_KEY
+              value: XJoi2@bgSOvOYBy#
+            - name: AGENT_HUB_PRIVATE_KEY
+              value: OGGqat4lXRpL@9XBYc8FUaId@5
+            - name: AGENT_MQTT_URI
+              value: tcp://192.168.1.201:31883
+            - name: AGENT_MQTT_USERNAME
+              value: yourusername
+            - name: AGENT_MQTT_PASSWORD
+              value: yourpassword
+            - name: AGENT_TURN_URI
+              value: turn:192.168.1.201:8443
+            - name: AGENT_TURN_USERNAME
+              value: username1
+            - name: AGENT_TURN_PASSWORD
+              value: password1
+            # find full list of environment variables here: https://github.com/kerberos-io/agent#override-with-environment-variables
