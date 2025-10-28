@@ -24,6 +24,29 @@ patches:
           - op: replace
             path: /spec/template/spec/containers/0/env/17/value
             value: turn:192.168.1.201:8443
+    # Force VerneMQ StatefulSet to vernemq namespace
+    - target:
+          kind: StatefulSet
+          name: vernemq
+      patch: |-
+          - op: replace
+            path: /metadata/namespace
+            value: vernemq
+    # Force VerneMQ Services to vernemq namespace
+    - target:
+          kind: Service
+          name: vernemq
+      patch: |-
+          - op: replace
+            path: /metadata/namespace
+            value: vernemq
+    - target:
+          kind: Service
+          name: vernemq-headless
+      patch: |-
+          - op: replace
+            path: /metadata/namespace
+            value: vernemq
 helmCharts:
     - name: hub
       releaseName: hub
@@ -72,6 +95,7 @@ helmCharts:
     - name: vernemq
       releaseName: vernemq
       # For some reason it doesn't work with a namespace
-      #namespace: vernemq
+      # Uncomenting for now to test
+      namespace: vernemq
       repo: https://vernemq.github.io/docker-vernemq
       valuesFile: ../../base/vernemq/vernemq-values.yaml
