@@ -21,11 +21,11 @@ spec:
             requests:
               cpu: 100m
               memory: 512Mi
-              nvidia.com/gpu: "1"
+              # nvidia.com/gpu: "1"  # Commented out - uncomment if GPU available
             limits:
-              cpu: 100m
-              memory: 512Mi
-              nvidia.com/gpu: "1"  # requesting a single GPU
+              cpu: 1000m
+              memory: 1Gi
+              # nvidia.com/gpu: "1"  # Commented out - uncomment if GPU available
           env:
             - name: MODEL_NAME
               value: "yolov8n.pt"
