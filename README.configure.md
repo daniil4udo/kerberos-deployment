@@ -46,6 +46,19 @@ With the Vault installed, we can proceed to configure the various components. Cu
     - Username: yourusername
     - Password: yourpassword
 
+  - Kerberos Hub
+    - Enabled: true
+    - Integration name: kerberoshub
+    - Broker: http://hub-api-svc.kerberos-hub:8081
+    - Access key: XJoi2@bgSOvOYBy# (same as account access key)
+    - Secret key: OGGqat4lXRpL@9XBYc8FUaId@5 (same as account secret key)
+
+    **Note:** This integration enables Vault to communicate with Kerberos Hub for:
+    - Notifying Hub about uploaded recordings
+    - Syncing metadata between Vault and Hub
+    - Allowing Hub to query Vault for stored media
+    - Maintaining consistency across the system
+
 - Navigate to the `Accounts` menu and click the (+ Add Account) button. A modal will appear where you can input the required details. After entering the information, click the "Add Account" button to complete the process.
 
   - Enabled: true

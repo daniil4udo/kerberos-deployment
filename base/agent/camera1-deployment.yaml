@@ -42,21 +42,21 @@ spec:
               #value: http://vault-lb.kerberos-vault/api
               value: http://vault-nodeport.kerberos-vault:80/api
             - name: AGENT_KERBEROSVAULT_ACCESS_KEY
-              value: XJoi2@bgSOvOYBy#
+              value: AccessKey1234567890AB
             - name: AGENT_KERBEROSVAULT_SECRET_KEY
-              value: OGGqat4lXRpL@9XBYc8FUaId@5
+              value: SecretKey1234567890ABCDEF01
             - name: AGENT_KERBEROSVAULT_PROVIDER
               value: minio
             - name: AGENT_KERBEROSVAULT_DIRECTORY
-              value: cameras
+              value: example-user
             - name: AGENT_CAPTURE_CONTINUOUS
               value: "true"
             - name: AGENT_HUB_URI
-              value: http://hub-api-svc.kerberos-hub:8081 # or your own hub installation
+              value: http://hub-api-svc.kerberos-hub:8081
             - name: AGENT_HUB_KEY
-              value: XJoi2@bgSOvOYBy#
+              value: AccessKey1234567890AB
             - name: AGENT_HUB_PRIVATE_KEY
-              value: OGGqat4lXRpL@9XBYc8FUaId@5
+              value: SecretKey1234567890ABCDEF01
             - name: AGENT_MQTT_URI
               value: tcp://192.168.1.201:31883
             - name: AGENT_MQTT_USERNAME
@@ -70,3 +70,17 @@ spec:
             - name: AGENT_TURN_PASSWORD
               value: password1
             # find full list of environment variables here: https://github.com/kerberos-io/agent#override-with-environment-variables
+#---
+#apiVersion: v1
+#kind: Service
+#metadata:
+#  name: agent-svc
+#  labels:
+#    name: agent-svc
+#spec:
+#  type: LoadBalancer
+#  ports:
+#    - port: 80
+#      targetPort: 80
+#  selector:
+#    app: agent

@@ -41,23 +41,23 @@ spec:
             - name: AGENT_KERBEROSVAULT_URI	
               #value: http://vault-lb.kerberos-vault/api
               value: http://vault-nodeport.kerberos-vault:80/api
-            - name: AGENT_KERBEROSVAULT_ACCESS_KEY	
-              value: XJoi2@bgSOvOYBy#
-            - name: AGENT_KERBEROSVAULT_SECRET_KEY		
-              value: OGGqat4lXRpL@9XBYc8FUaId@5
-            - name: AGENT_KERBEROSVAULT_PROVIDER		
+            - name: AGENT_KERBEROSVAULT_ACCESS_KEY
+              value: AccessKey1234567890AB
+            - name: AGENT_KERBEROSVAULT_SECRET_KEY
+              value: SecretKey1234567890ABCDEF01
+            - name: AGENT_KERBEROSVAULT_PROVIDER
               value: minio
-            - name: AGENT_KERBEROSVAULT_DIRECTORY		
+            - name: AGENT_KERBEROSVAULT_DIRECTORY
               value: youruser
             - name: AGENT_CAPTURE_CONTINUOUS
               value: "true"
-            - name: AGENT_HUB_URI	
+            - name: AGENT_HUB_URI
               value: http://hub-api-svc.kerberos-hub:8081 # or your own hub installation
             - name: AGENT_HUB_KEY
-              value: AKIAxxxxxxG5Q
+              value: AccessKey1234567890AB
             - name: AGENT_HUB_PRIVATE_KEY
-              value: K6rRLBI1xxxCk3C1H
-            - name: AGENT_MQTT_URI	
+              value: SecretKey1234567890ABCDEF01
+            - name: AGENT_MQTT_URI
               value: tcp://localhost:31883
             - name: AGENT_MQTT_USERNAME
               value: yourusername

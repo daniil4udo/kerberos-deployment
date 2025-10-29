@@ -248,6 +248,10 @@ additionalEnv:
     value: "off"
   - name: DOCKER_VERNEMQ_USER_YOURUSERNAME
     value: "yourpassword"
+  - name: DOCKER_VERNEMQ_SUPPRESS_LWT_ON_SESSION_TAKEOVER
+    value: "on"
+  - name: DOCKER_VERNEMQ_TRADE_CONSISTENCY
+    value: "on"
 #  - name: DOCKER_VERNEMQ_ALLOW_ANONYMOUS
 #    value: "on"
 #  - name: DOCKER_VERNEMQ_MAX_CLIENT_ID_SIZE

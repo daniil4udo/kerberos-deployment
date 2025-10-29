@@ -37,9 +37,9 @@ spec:
               #value: http://vault-lb.kerberos-vault/api
               value: "http://vault-nodeport.kerberos-vault:80/api"
             - name: STORAGE_ACCESS_KEY
-              value: "XJoi2@bgSOvOYBy#"
+              value: "AccessKey1234567890AB"
             - name: STORAGE_SECRET_KEY
-              value: "OGGqat4lXRpL@9XBYc8FUaId@5"
+              value: "SecretKey1234567890ABCDEF01"
 
 
             # YOLOv8 parameters

@@ -4,3 +4,4 @@ resources:
   - camera2-deployment.yaml
   - camera3-deployment.yaml
   - camera4-deployment.yaml
+  - kerberos-agent-deployment.yaml

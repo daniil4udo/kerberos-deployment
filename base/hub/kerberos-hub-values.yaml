@@ -93,23 +93,23 @@ kerberosvault:
   #uri: "http://vault-lb.kerberos-vault" # this needs to be a public accessible DNS name.
   uri: http://vault-nodeport.kerberos-vault:80/api
   provider: "minio"
-  accesskey: "XJoi2@bgSOvOYBy#"
-  secretkey: "OGGqat4lXRpL@9XBYc8FUaId@5"
+  accesskey: "AccessKey1234567890AB"
+  secretkey: "SecretKey1234567890ABCDEF01"
   # Archiving is used when creating a task. The underlying recording of the task will be copied from its
   # existing provider to the below archived provider. Seperate credentials are used, as it makes possible to
   # specify another retention period.
   archive:
     provider: "minio"
-    accesskey: "XJoi2@bgSOvOYBy#"
-    secretkey: "OGGqat4lXRpL@9XBYc8FUaId@5"
+    accesskey: "AccessKey1234567890AB"
+    secretkey: "SecretKey1234567890ABCDEF01"
   thumbnail:
     provider: "minio"
-    accessKey: "XJoi2@bgSOvOYBy#"
-    secretKey: "OGGqat4lXRpL@9XBYc8FUaId@5"
+    accessKey: "AccessKey1234567890AB"
+    secretKey: "SecretKey1234567890ABCDEF01"
   sprite:
     provider: "minio"
-    accessKey: "XJoi2@bgSOvOYBy#"
-    secretKey: "OGGqat4lXRpL@9XBYc8FUaId@5"
+    accessKey: "AccessKey1234567890AB"
+    secretKey: "SecretKey1234567890ABCDEF01"
 email:
   provider: "mailgun"
   from: "support@yourdomain.com"
